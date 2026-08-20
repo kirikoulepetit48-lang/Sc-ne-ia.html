@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Outils Gratuits Réseaux Sociaux</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f0f0f; color: #fff; margin: 0; padding: 20px; }
+    h1 { text-align: center; color: #00f2ea; }
+    .outil { background: #1a1a1a; padding: 20px; margin: 20px 0; border-radius: 12px; }
+    button { background: #ff0050; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; width: 100%; }
+    input, textarea { width: 100%; padding: 10px; margin: 10px 0; border-radius: 8px; border: none; background: #333; color: white; }
+    .resultat { margin-top: 10px; padding: 10px; background: #333; border-radius: 8px; }
+  </style>
+</head>
+<body>
+
+  <h1>🚀 Boîte à Outils Créateurs</h1>
+  <p style="text-align:center;">4 outils gratuits pour percer sur TikTok & Facebook</p>
+
+  <!-- OUTIL 1 -->
+  <div class="outil">
+    <h2>1. Générateur d'Idées TikTok</h2>
+    <input type="text" id="niche1" placeholder="Ta niche : ex cuisine, beauté, business">
+    <button onclick="genererIdees()">Générer 5 Idées</button>
+    <div id="resultat1" class="resultat"></div>
+  </div>
+
+  <!-- OUTIL 2 -->
+  <div class="outil">
+    <h2>2. Générateur de Légendes + Hashtags</h2>
+    <input type="text" id="sujet2" placeholder="Sujet de ta vidéo">
+    <button onclick="genererLegende()">Générer Légende</button>
+    <div id="resultat2" class="resultat"></div>
+  </div>
+
+  <!-- OUTIL 3 -->
+  <div class="outil">
+    <h2>3. Générateur de Bio</h2>
+    <input type="text" id="niche3" placeholder="Ce que tu fais : ex coach sportif">
+    <button onclick="genererBio()">Générer 3 Bios</button>
+    <div id="resultat3" class="resultat"></div>
+  </div>
+
+  <!-- OUTIL 4 -->
+  <div class="outil">
+    <h2>4. Quiz : Quel animal es-tu ?</h2>
+    <button onclick="quizAnimal()">Découvrir mon animal</button>
+    <div id="resultat4" class="resultat"></div>
+  </div>
+
+<script>
+const idees = ["3 erreurs qui tuent ta croissance", "Le secret que personne te dit sur...", "POV : Tu découvres ça trop tard", "Tu fais encore ça en 2026 ?", "Teste ça pendant 7 jours"];
+const legendes = ["Tu savais ça ? 😱 Commente ton avis 👇", "Sauvegarde pour plus tard 📌", "Tag quelqu'un qui a besoin de voir ça"];
+const bios = ["J’aide {niche} à passer au niveau supérieur 🚀", "{niche} | Astuces quotidiennes | Gratuit", "Suis-moi si tu veux {résultat} en 30 jours"];
+
+function genererIdees(){
+  let niche = document.getElementById("niche1").value;
+  let res = idees.sort(()=>0.5-Math.random()).slice(0,3).map(i => `• ${i} sur ${niche}`).join("<br>");
+  document.getElementById("resultat1").innerHTML = res;
+}
+function genererLegende(){
+  let sujet = document.getElementById("sujet2").value;
+  let res = legendes[Math.floor(Math.random()*legendes.length)] + `<br>#${sujet} #viral #fyp`;
+  document.getElementById("resultat2").innerHTML = res;
+}
+function genererBio(){
+  let niche = document.getElementById("niche3").value;
+  let res = bios.map(b => b.replace("{niche}", niche).replace("{résultat}", "réussir")).join("<br><br>");
+  document.getElementById("resultat3").innerHTML = res;
+}
+function quizAnimal(){
+  const animaux = ["🦁 Lion : Leader né", "🦊 Renard : Malin et stratège", "🐺 Loup : Indépendant", "🦅 Aigle : Visionnaire"];
+  document.getElementById("resultat4").innerHTML = animaux[Math.floor(Math.random()*animaux.length)];
+}
+</script>
+
+</body>
+  </html>
